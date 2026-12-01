@@ -6,311 +6,647 @@
     <title>คำแนะนำขนาดยาต้านจุลชีพตามการทำงานของไต - รพ.วิเชียรบุรี</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700;800&family=Sarabun:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <!-- Tailwind CSS สำหรับการออกแบบ UI -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- โหลด Google Font: Sarabun -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <style>
-        body { 
-            font-family: 'Sarabun', sans-serif; 
+        /* =========================================================
+           1. ระบบฟอนต์ & ความคมชัดระดับ Clinical Grade
+              ใช้ Noto Sans Thai Looped + Sarabun น้ำหนักหนาชัดเจน ไม่บางซีด
+           ========================================================= */
+        html { 
+            font-size: 21px; 
         }
 
-        /* Styling เพิ่มเติมสำหรับ Radio Option Rating ของแบบประเมิน */
-        .rating-options {
+        body, body.ref-interface, 
+        body.ref-interface button, 
+        body.ref-interface input, 
+        body.ref-interface select, 
+        body.ref-interface textarea {
+            font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", Tahoma, sans-serif !important;
+            line-height: 1.5;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.ref-interface {
+            background: #eef6f5;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* หัวข้อหลักบนสุด: "คำแนะนำขนาดยาต้านจุลชีพตามการทำงานของไต" */
+        body.ref-interface header h1 { 
+            font-size: clamp(28px, 3vw, 38px) !important; 
+            font-weight: 800 !important; 
+            line-height: 1.25 !important;
+            color: #063732 !important;
+            letter-spacing: -0.015em;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+        }
+        body.ref-interface header h1 + p { 
+            font-size: 16.5px !important; 
+            font-weight: 600 !important; 
+            color: #0f5c54 !important;
+            margin-top: 4px !important;
+        }
+
+        /* หัวข้อการ์ดและหัวข้อย่อย (h2, h3, h4) ให้หนาและเด่นชัด */
+        body.ref-interface h2 { 
+            font-size: 20px !important; 
+            font-weight: 800 !important; 
+            line-height: 1.3 !important;
+            letter-spacing: -0.005em;
+        }
+        body.ref-interface h3 { 
+            font-size: 19.5px !important; 
+            font-weight: 800 !important; 
+            line-height: 1.3 !important;
+        }
+        body.ref-interface h4 { 
+            font-size: 18px !important; 
+            font-weight: 700 !important; 
+            line-height: 1.35 !important;
+        }
+
+        /* เนื้อหา ตาราง รายการ ให้มีน้ำหนัก 500-600 ไม่บางเกินไป */
+        body.ref-interface p, 
+        body.ref-interface li, 
+        body.ref-interface td, 
+        body.ref-interface th, 
+        body.ref-interface summary { 
+            font-size: 17px !important; 
+            font-weight: 500 !important; 
+            line-height: 1.5 !important;
+        }
+        body.ref-interface strong, body.ref-interface b { 
+            font-weight: 700 !important; 
+        }
+
+        /* ขยาย Utility Classes ของ Tailwind ทั้งหมดให้ใหญ่ อ่านง่าย และคมเข้ม */
+        body.ref-interface .text-xs { 
+            font-size: 15.5px !important; 
+            font-weight: 600 !important; 
+            line-height: 1.45 !important;
+        }
+        body.ref-interface .text-sm { 
+            font-size: 17px !important; 
+            font-weight: 600 !important; 
+            line-height: 1.48 !important;
+        }
+        body.ref-interface .text-base {
+            font-size: 18.5px !important;
+            font-weight: 700 !important;
+        }
+        body.ref-interface .text-lg {
+            font-size: 21px !important;
+            font-weight: 800 !important;
+        }
+        body.ref-interface [class*="text-[10px]"], 
+        body.ref-interface [class*="text-[11px]"], 
+        body.ref-interface [class*="text-[12px]"] { 
+            font-size: 15px !important; 
+            font-weight: 600 !important;
+            line-height: 1.4 !important;
+        }
+        body.ref-interface .font-normal {
+            font-weight: 500 !important;
+        }
+        body.ref-interface .font-medium {
+            font-weight: 600 !important;
+        }
+        body.ref-interface .font-semibold {
+            font-weight: 700 !important;
+        }
+        body.ref-interface .font-bold {
+            font-weight: 800 !important;
+        }
+
+        /* =========================================================
+           2. ส่วนหัว (Header) ทันสมัย สะอาดตา น่าใช้งาน
+           ========================================================= */
+        body.ref-interface header {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fcfb 100%);
+            color: #063732;
+            border-bottom: 2px solid #86d3c9;
+            box-shadow: 0 4px 14px rgba(6, 78, 70, 0.08);
+        }
+        body.ref-interface header > div:first-child {
+            max-width: none;
+            padding: 14px clamp(16px, 2.2vw, 32px);
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            background-color: #f1f5f9;
-            padding: 4px;
-            border-radius: 8px;
+            gap: 16px;
+        }
+        body.ref-interface .hospital-logo {
+            width: 82px;
+            height: 82px;
+            flex: none;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #fff;
+            border: 2.5px solid #99e2d8;
+            padding: 2px;
+            box-shadow: 0 3px 8px rgba(13, 148, 136, 0.16);
+        }
+        body.ref-interface header > div:first-child > div:first-child {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1 1 auto;
+        }
+        body.ref-interface header > div:first-child > div:nth-child(2) > div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        body.ref-interface header a,
+        body.ref-interface header button {
+            min-height: 46px !important;
+            height: auto !important;
+            padding: 8px 16px !important;
+            border: 1.5px solid #5eead4 !important;
+            background: #ffffff !important;
+            color: #064e46 !important;
+            border-radius: 12px !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 1.25 !important;
+            box-shadow: 0 2px 5px rgba(13, 148, 136, 0.08) !important;
+            transition: all 0.18s ease;
+        }
+        body.ref-interface header a:hover,
+        body.ref-interface header button:hover {
+            background: #0d9488 !important;
+            color: #ffffff !important;
+            border-color: #0f766e !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2) !important;
+        }
+        body.ref-interface header > div:last-child {
+            background: #e2f5f2;
+            color: #0b4640 !important;
+            border-top: 1px solid #b5e4de;
+            padding: 8px clamp(16px, 2.2vw, 32px);
+            font-size: 15.5px !important;
+            font-weight: 600 !important;
+            line-height: 1.4;
         }
 
-        .rating-option {
-            flex: 1;
-            text-align: center;
+        /* Header สำหรับมือถือและแท็บเล็ต */
+        @media (max-width: 1024px) {
+            body.ref-interface header > div:first-child {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                padding: 12px 14px;
+            }
+            body.ref-interface .hospital-logo {
+                width: 54px;
+                height: 54px;
+            }
+            body.ref-interface header > div:first-child > div:nth-child(2) {
+                width: 100%;
+            }
+            body.ref-interface header > div:first-child > div:nth-child(2) > div {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                width: 100%;
+            }
+            body.ref-interface header > div:first-child > div:nth-child(2) > div > button {
+                grid-column: 1 / -1;
+            }
+            body.ref-interface header a,
+            body.ref-interface header button {
+                min-height: 44px !important;
+                padding: 7px 12px !important;
+                font-size: 15.5px !important;
+                width: 100%;
+                max-width: none;
+            }
         }
 
-        .rating-option input[type="radio"] {
-            display: none;
-        }
-
-        .rating-option label {
+        /* =========================================================
+           3. การ์ดข้อมูลผู้ป่วย (Patient Biometrics) ชัดเจน กดง่าย
+           ========================================================= */
+        body.ref-interface main {
             display: block;
-            padding: 6px 0;
-            font-size: 13px;
-            font-weight: 600;
-            color: #64748b;
-            border-radius: 6px;
+            max-width: none;
+            width: 100%;
+            padding: 18px clamp(12px, 1.5vw, 26px) 32px;
+        }
+        .ref-dashboard { display: grid; gap: 18px; }
+        .ref-top, .ref-mid { display: grid; gap: 18px; align-items: start; }
+        .ref-top > *, .ref-mid > * { min-width: 0; }
+        .ref-card {
+            border: 1.5px solid #9ad9d0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(8, 91, 82, 0.07);
+        }
+
+        .ref-top > div:first-child {
+            padding: 18px !important;
+        }
+        .ref-top > div:first-child h2 {
+            color: #064e46;
+            border-bottom: 2px solid #cceee9;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .ref-top > div:first-child .grid {
+            grid-template-columns: 1fr;
+            gap: 11px;
+        }
+        .ref-top > div:first-child .grid > div {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px dashed #cce7e3;
+            padding-bottom: 10px;
+        }
+        .ref-top > div:first-child .grid > div:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .ref-top > div:first-child .grid label {
+            margin: 0;
+            font-size: 17.5px !important;
+            font-weight: 700 !important;
+            color: #0f2926 !important;
+            text-transform: none !important;
+        }
+        .ref-top > div:first-child .grid label span {
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            color: #475569;
+            display: inline-block;
+        }
+        .ref-top > div:first-child input,
+        .ref-top > div:first-child select {
+            border: 2px solid #5eead4 !important;
+            background: #f8fdfc !important;
+            color: #042f2a !important;
+            border-radius: 10px !important;
+            padding: 6px 14px !important;
+            min-height: 46px !important;
+            font-size: 19px !important;
+            font-weight: 800 !important;
+            text-align: right;
+            box-shadow: inset 0 1px 2px rgba(15, 118, 110, 0.06);
+            transition: all 0.15s ease;
+        }
+        .ref-top > div:first-child input:focus,
+        .ref-top > div:first-child select:focus {
+            outline: none !important;
+            border-color: #0d9488 !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25) !important;
+        }
+        .ref-top > div:first-child .mt-5 {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border-width: 1.5px;
+        }
+
+        /* =========================================================
+           4. กล่องผลการคำนวณไต และ Dosing Weight
+           ========================================================= */
+        .ref-renal {
+            padding: 18px !important;
+            background: linear-gradient(145deg, #063d39 0%, #08685e 52%, #0b8a7d 100%) !important;
+            border-color: #0b756a;
+            box-shadow: 0 8px 20px rgba(7, 93, 85, 0.18);
+            color: #ffffff !important;
+        }
+        .ref-renal > h2 {
+            color: #ccfbf1 !important;
+            border-bottom: 1.5px solid rgba(204, 251, 241, 0.35);
+            padding-bottom: 10px;
+        }
+        .ref-renal > p {
+            color: #f0fdfa !important;
+            font-weight: 600 !important;
+            margin: 8px 0 14px;
+        }
+        .ref-renal #renalEquationChoices {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .renal-choice {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            margin: 0;
+            min-height: 146px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1.5px solid rgba(204, 251, 241, 0.45);
+            border-radius: 14px;
+            padding: 14px 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
+        }
+        .renal-choice:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+        .renal-choice.hidden { display: none; }
+        .renal-choice:has(input:checked) {
+            background: rgba(16, 185, 129, 0.34);
+            border: 2.5px solid #5eead4;
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25);
+        }
+        .renal-choice input { margin: 0; width: 20px; height: 20px; }
+        .renal-choice span:first-of-type { text-align: center; width: 100%; }
+        .renal-choice span:first-of-type > span:first-child { 
+            font-size: 17.5px !important; 
+            font-weight: 800 !important; 
+        }
+        #crclResult, #bsaEgfrResult, #ckdepiResult {
+            font-size: 42px !important;
+            line-height: 1.1 !important;
+            font-weight: 800 !important;
+            color: #ffffff !important;
+            margin: 4px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .ref-renal #bsaDetailsPanel {
+            margin: 0;
+            min-height: 146px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1.5px solid rgba(204, 251, 241, 0.45);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+        .ref-renal #bsaDetailsPanel > div:first-child {
+            justify-content: center !important;
+            text-align: center;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ref-renal #bsaDetailsPanel .text-teal-100 { color: #e6fcf9 !important; }
+        .ref-renal #renalComparisonStatus {
+            margin-top: 14px;
+            background: #dcfce7;
+            color: #053e2e;
+            border: 1.5px solid #6ee7b7;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 700 !important;
+        }
+        .ref-renal > .rounded-lg.bg-amber-50 { display: none; }
+
+        /* Dosing Weight Card */
+        .ref-weight {
+            padding: 18px !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f3fbfa 100%) !important;
+        }
+        .ref-weight h3 {
+            color: #064e46;
+            border-bottom: 2px solid #cceee9;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .ref-weight .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .ref-weight .clinical-metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1.5px solid #b2e2db;
+            border-radius: 10px;
+            background: #f8fdfc;
+        }
+        .ref-weight .clinical-metric > span {
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            color: #1e4e48;
+        }
+        .ref-weight .clinical-metric strong {
+            font-size: 19.5px !important;
+            font-weight: 800 !important;
+            color: #042f2a;
+        }
+        .ref-weight .bg-teal-50 {
+            background: #dcfce7;
+            border: 1.5px solid #6ee7b7;
+            border-radius: 12px;
+            padding: 12px 14px;
         }
 
-        .rating-option input[type="radio"]:checked + label {
-            background-color: white;
-            color: #0f766e;
-            font-weight: 700;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        /* ARC Panel */
+        .ref-arc {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+            border: 1.5px solid #9ad9d0 !important;
+            background: #fff;
+        }
+        .ref-arc > div:first-child {
+            margin: 0 !important;
+            padding: 14px 18px;
+            background: linear-gradient(100deg, #075d55, #0e8f82);
+            border: 0 !important;
+        }
+        .ref-arc > div:first-child h2 { color: #fff !important; }
+        .ref-arc > div:first-child span { color: #ccfbf1 !important; font-weight: 700 !important; }
+        .ref-arc > p, .ref-arc > .grid, .ref-arc > #arcAlert, .ref-arc > details {
+            margin-left: 18px;
+            margin-right: 18px;
+        }
+        .ref-arc > p { margin-top: 14px; }
+        .ref-arc #arcScoreResult, .ref-arc #arcticScoreResult {
+            font-size: 32px !important;
+            font-weight: 800 !important;
+            color: #064d46;
+        }
+        .ref-arc #arcAlert {
+            background: linear-gradient(100deg, #fff1f2, #ffe4e6);
+            border: 1.5px solid #fda4af;
+            color: #881337;
+            font-weight: 700 !important;
+            border-radius: 12px;
+        }
+        .ref-arc details { margin-bottom: 18px; border-top-color: #ccefe9; }
+        .arc-risk-visual {
+            margin: 14px 18px;
+            border: 1.5px solid #fca5a5;
+            border-radius: 14px;
+            background: linear-gradient(105deg, #fff1f2, #ffe4e6);
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+        .arc-risk-main { display: flex; align-items: center; gap: 12px; }
+        .arc-risk-gauge { font-size: 34px; line-height: 1; }
+        .arc-risk-title { font-size: 17.5px; font-weight: 800; color: #7f1d1d; }
+        .arc-risk-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 16px;
+            border-radius: 999px;
+            background: #be123c;
+            color: #fff;
+            font-size: 16.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(190, 18, 60, 0.25);
+        }
+        .arc-risk-checks { border-left: 1.5px solid #fb7185; padding-left: 14px; }
+        .arc-risk-checks div { margin: 3px 0; font-size: 16px; font-weight: 700; color: #7f1d1d; }
+        .arc-risk-checks div::before { content: '✓'; display: inline-block; color: #be123c; font-size: 18px; font-weight: 800; margin-right: 6px; }
+        .arc-risk-visual.is-low { background: linear-gradient(105deg, #ecfdf5, #d1fae5); border-color: #6ee7b7; }
+        .arc-risk-visual.is-low .arc-risk-title, .arc-risk-visual.is-low .arc-risk-checks div { color: #065f46; }
+        .arc-risk-visual.is-low .arc-risk-badge { background: #047857; box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25); }
+        .arc-risk-visual.is-low .arc-risk-checks { border-color: #6ee7b7; }
+
+        /* Picker & Dosing Deck */
+        .ref-picker { padding: 16px !important; }
+        .ref-picker h2 {
+            color: #fff !important;
+            background: linear-gradient(90deg, #075d55, #0c8377);
+            margin: -16px -16px 14px;
+            padding: 13px 16px;
+            border-radius: 14px 14px 0 0;
+        }
+        .ref-picker .flex.flex-col { display: block; }
+        .ref-picker #openBetaLactamModalBtn { display: none; }
+        .ref-picker #antibioticSearch {
+            border: 2px solid #5eead4 !important;
+            background: #f8fdfc !important;
+            font-size: 17px !important;
+            font-weight: 700 !important;
+            min-height: 46px;
+            border-radius: 10px;
+            padding: 8px 14px;
+        }
+        .ref-picker #antibioticSearch:focus {
+            border-color: #0d9488 !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25) !important;
+            outline: none;
+        }
+        .ref-picker #antibioticGrid { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
+        .ref-picker #antibioticGrid button {
+            justify-content: flex-start;
+            border-radius: 10px !important;
+            border: 1.5px solid #cbd5e1 !important;
+            padding: 11px 16px !important;
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            transition: all 0.15s ease;
+        }
+        .ref-picker #antibioticGrid button:hover {
+            border-color: #14b8a6 !important;
+            background: #f0fdfa !important;
+            transform: translateX(2px);
+        }
+        .ref-dose {
+            border: 1.5px solid #9ad9d0;
+            border-radius: 16px;
+            background: #fff;
+            padding: 16px;
+            max-height: 760px;
+            overflow: auto;
+            box-shadow: 0 4px 14px rgba(8, 91, 82, 0.07);
+        }
+        .ref-dose > div { box-shadow: none !important; }
+
+        /* Responsive Grid Breakpoints */
+        @media (min-width: 1280px) {
+            .ref-top { grid-template-columns: minmax(310px, 0.95fr) minmax(540px, 1.65fr) minmax(350px, 1.1fr); }
+            .ref-mid { grid-template-columns: minmax(330px, 1.15fr) minmax(310px, 1.05fr) minmax(510px, 1.8fr); }
+        }
+        @media (min-width: 760px) and (max-width: 1279px) {
+            .ref-top { grid-template-columns: 1fr 1.55fr; }
+            .ref-weight { grid-column: 1 / -1; }
+            .ref-weight .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .ref-mid { grid-template-columns: 1.05fr 1.2fr; }
+            .ref-dose { grid-column: 1 / -1; }
+        }
+        @media (max-width: 759px) {
+            .ref-top, .ref-mid { grid-template-columns: 1fr; }
+            .ref-renal #renalEquationChoices { grid-template-columns: 1fr; }
+            .renal-choice, .ref-renal #bsaDetailsPanel { min-height: auto; padding: 14px; }
+            .arc-risk-visual { grid-template-columns: 1fr; }
+            .arc-risk-checks { border-left: 0; border-top: 1.5px solid #fb7185; padding: 10px 0 0; }
+            .ref-dose { max-height: none; }
         }
 
-        /* Spectrum Search Result Badges Styling */
+        /* Rating Options & Spectrum Badges */
+        .rating-options { display: flex; justify-content: space-between; background-color: #f1f5f9; padding: 4px; border-radius: 10px; }
+        .rating-option { flex: 1; text-align: center; }
+        .rating-option input[type="radio"] { display: none; }
+        .rating-option label { display: block; padding: 8px 0; font-size: 17px; font-weight: 800; color: #64748b; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .rating-option input[type="radio"]:checked + label { background-color: white; color: #0f766e; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
         .badge.excellent { background-color: #d8f3e4; color: #276749; }
         .badge.good { background-color: #d7ebf8; color: #2b6cb0; }
         .badge.moderate { background-color: #f6edd4; color: #8a5a12; }
         .badge.limited { background-color: #f6dede; color: #9b2c2c; }
-        /* Readable typography and accessible touch targets */
-        html { font-size: 17px; }
-        body { line-height: 1.6; }
-        .text-xs { font-size: 0.88rem !important; }
-        .text-sm { font-size: 1rem !important; }
-        [class*="text-[10px]"], [class*="text-[11px]"] { font-size: 0.82rem !important; }
-        button, input, select, textarea { min-height: 42px; }
         .hidden { display: none !important; }
-        input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
-        .clinical-metric { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; }
-        .clinical-metric strong { display: block; color: #115e59; font-size: 1.15rem; }
-        .renal-choice { display:flex; align-items:flex-start; gap:12px; padding:16px; border:2px solid rgba(255,255,255,.25); border-radius:12px; cursor:pointer; background:rgba(255,255,255,.08); transition:background .15s,border-color .15s; }
-        .renal-choice.hidden { display:none; }
-        .renal-choice:has(input:checked) { border-color:#5eead4; background:rgba(20,184,166,.25); box-shadow:0 0 0 2px rgba(94,234,212,.13); }
-        .renal-choice:focus-within { outline:3px solid #99f6e4; outline-offset:2px; }
-        .renal-choice:has(input:disabled) { opacity:.6; cursor:not-allowed; }
 
-        #fos-three-source {font-size:15px;line-height:1.65;color:#1e293b;min-width:0}
-        #fos-three-source h3 {font-size:24px;font-weight:700;margin:6px 0}
-        #fos-three-source h4 {font-size:20px;font-weight:700;color:#115e59;margin-bottom:8px}
-        #fos-three-source p {margin:8px 0}
-        .fos-panel {background:#f0fdfa;border:1px solid #99d6ce;border-radius:16px;padding:20px}
-        .fos-tag {font-size:12px;font-weight:700;color:#0f766e;letter-spacing:.08em}
-        .fos-caution {background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:12px;margin:12px 0}
-        .fos-context {background:#e2e8f0;border-radius:8px;padding:12px;margin:12px 0}
-        .fos-pair {display:grid;grid-template-columns:1fr;gap:16px}
-        .fos-card {background:white;padding:16px;border:1px solid #cbd5e1;border-radius:12px;min-width:0;margin:14px 0}
-        .fos-metric {color:#115e59;background:#ccfbf1;padding:8px;border-radius:6px;font-weight:600}
-        .fos-scroll {overflow-x:auto;max-width:100%;margin:14px 0}
-        #fos-three-source table {border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
-        #fos-three-source th,#fos-three-source td {padding:10px;text-align:left;vertical-align:top;border:1px solid #cbd5e1}
-        #fos-three-source thead {background:#115e59;color:white}
-        #fos-three-source tbody th {background:#f1f5f9;font-weight:600}
-        #fos-three-source footer {font-size:13px;border-top:1px solid #cbd5e1;padding-top:12px;margin-top:14px;overflow-wrap:anywhere}
-        #fos-three-source a {color:#0369a1;text-decoration:underline}
-        .fos-thai-studies {background:#f0fdfa;border:1px solid #99d6ce;border-radius:16px;padding:20px}
-        .fos-thai-studies h3 {font-size:24px;font-weight:700;color:#115e59;margin:6px 0}
-        .fos-thai-studies > header {border-bottom:1px solid #99d6ce;padding-bottom:12px;margin-bottom:16px}
-        .fos-summary {background:#f0fdfa;border:1px solid #99d6ce;border-radius:16px;padding:20px}
-        .fos-summary h3 {font-size:24px;font-weight:700;color:#115e59;margin:6px 0}
-        .fos-summary > header {border-bottom:1px solid #99d6ce;padding-bottom:12px;margin-bottom:16px}
-        .fos-summary table {border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
-        .fos-summary th,.fos-summary td {padding:10px;text-align:left;vertical-align:top;border:1px solid #cbd5e1}
-        .fos-summary thead {background:#115e59;color:#fff}
-        .fos-summary tbody th {background:#f1f5f9;font-weight:600}
-        .fos-summary footer {font-size:13px;border-top:1px solid #cbd5e1;padding-top:12px;margin-top:14px}
-
-        @media(max-width:600px){.fos-panel{padding:12px}.fos-card{padding:12px}}
-
-        /* Reference interface: responsive layout modelled on the approved dashboard mockup. */
-        body.ref-interface { font-family:"TH Sarabun New","TH SarabunPSK",Tahoma,sans-serif; background:#f7fbfb; color:#102d2a; font-size:16px; font-weight:400; line-height:1.32; }
-        body.ref-interface p, body.ref-interface li, body.ref-interface td { font-weight:400; }
-        body.ref-interface label { font-size:16px; font-weight:600; }
-        body.ref-interface input, body.ref-interface select { font-size:17px; font-weight:500; }
-        body.ref-interface h1, body.ref-interface h2, body.ref-interface h3, body.ref-interface h4, body.ref-interface strong, body.ref-interface button { font-weight:700; }
-        body.ref-interface .text-xs { font-size:14px !important; font-weight:500 !important; }
-        body.ref-interface .text-sm { font-size:16px !important; font-weight:500 !important; }
-        body.ref-interface header { position:relative; background:#fff; color:#0a302c; border-bottom:1px solid #bdece6; box-shadow:0 2px 14px rgba(8,91,82,.09); }
-        body.ref-interface header > div:first-child { max-width:none; padding:9px clamp(14px,2.2vw,34px); gap:18px; }
-        body.ref-interface header > div:first-child { display:flex; align-items:center; justify-content:space-between; }
-        body.ref-interface header > div:first-child > div:first-child { display:flex; align-items:center; gap:12px; flex:1 1 420px; }
-        body.ref-interface header > div:first-child > div:nth-child(2), body.ref-interface header > div:first-child > div:nth-child(2) > div { display:flex; align-items:stretch; gap:10px; }
-        body.ref-interface .hospital-logo { width:64px; height:64px; flex:none; object-fit:contain; border-radius:50%; background:#fff; }
-        body.ref-interface header h1 { color:#072d27; font-size:clamp(25px,2.1vw,34px); line-height:1.05; font-weight:700; }
-        body.ref-interface header p { color:#264f49 !important; font-size:clamp(15px,1.05vw,18px); font-weight:500; }
-        body.ref-interface header > div:first-child > div:first-child > div:first-child { background:#08776c; border-radius:9px; }
-        body.ref-interface header a, body.ref-interface header button { min-height:56px; max-width:225px; border:1px solid #bdece6 !important; background:#effbf9 !important; color:#073b35 !important; border-radius:10px !important; font-size:16px !important; font-weight:600; box-shadow:none !important; }
-        body.ref-interface header > div:last-child { background:#f1fbf9; color:#315b55 !important; border-color:#cceeea; }
-        body.ref-interface main { display:block; max-width:none; width:100%; padding:14px clamp(9px,1.1vw,20px) 24px; }
-        .ref-dashboard { display:grid; gap:16px; }
-        .ref-top, .ref-mid { display:grid; gap:14px; align-items:start; }
-        .ref-top > *, .ref-mid > * { min-width:0; }
-        .ref-card { border:1px solid #c7eeea; border-radius:12px; background:#fff; box-shadow:0 2px 9px rgba(8,91,82,.045); }
-        .ref-top > div:first-child { padding:13px !important; }
-        .ref-top > div:first-child h2 { color:#064c45; font-size:19px; border-bottom:1px solid #e2f4f1; padding-bottom:7px; margin-bottom:8px; }
-        .ref-top > div:first-child .grid { grid-template-columns:1fr; gap:2px; }
-        .ref-top > div:first-child .grid > div { display:grid; grid-template-columns:1fr 1.05fr; gap:8px; align-items:center; border-bottom:1px solid #e6f3f1; padding:2px 0; }
-        .ref-top > div:first-child .grid label { margin:0; font-size:16px; color:#193d38; }
-        .ref-top > div:first-child input, .ref-top > div:first-child select { border:0 !important; background:#f1f4f4 !important; border-radius:5px; padding:3px 8px !important; min-height:25px; font-weight:700; text-align:right; }
-        .ref-top > div:first-child .mt-5 { margin-top:10px; padding:9px; font-size:14px; }
-        .ref-renal { padding:12px !important; background:linear-gradient(125deg,#fff,#f4fffd) !important; color:#14332f !important; }
-        .ref-renal > h2 { font-size:20px; color:#064c45 !important; }
-        .ref-renal > p { color:#436863 !important; font-size:15px; margin:.25rem 0 .6rem; }
-        .ref-renal #renalEquationChoices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-        .ref-renal .renal-choice, .ref-renal #bsaDetailsPanel { margin:0; min-height:110px; color:#102d2a; background:#f8fbfb; border:1px solid #d4e5e3; border-radius:10px; padding:9px; }
-        .ref-renal .renal-choice:has(input:checked) { background:#ecfff3; border:2px solid #16a34a; box-shadow:none; }
-        .ref-renal .renal-choice span:first-of-type { text-align:center; }
-        .ref-renal .renal-choice span:first-of-type > span:first-child { font-size:16px; }
-        .ref-renal .renal-choice span:first-of-type > span:nth-child(2) { font-size:28px; color:#062f2b; }
-        .ref-renal #bsaDetailsPanel { display:block; font-size:14px; line-height:1.25; }
-        .ref-renal #bsaDetailsPanel .text-teal-100 { color:#466861 !important; }
-        .ref-renal #bsaDetailsPanel .text-xl { color:#062f2b; }
-        .ref-renal #renalComparisonStatus { margin-top:8px; background:#def9e5; border-color:#b5ebc4; padding:7px 10px; }
-        .ref-renal > .rounded-lg.bg-amber-50 { display:none; }
-        .ref-weight { padding:13px !important; background:linear-gradient(125deg,#fff,#f7fffd) !important; }
-        .ref-weight h3 { font-size:19px; color:#064c45; }
-        .ref-weight .grid { display:block; }
-        .ref-weight .clinical-metric { display:flex; align-items:center; justify-content:space-between; margin:7px 0; padding:8px 12px; border:1px solid #d8e4e2; border-radius:8px; background:#fbfcfc; }
-        .ref-weight .clinical-metric:first-child { display:none; }
-        .ref-weight .clinical-metric strong { font-size:18px; color:#092f2b; }
-        .ref-weight .bg-teal-50 { background:#e5fff0; border-color:#80e1a8; }
-        .ref-mid > * { min-height:405px; }
-        .ref-picker { padding:10px !important; }
-        .ref-picker h2 { color:#fff !important; background:linear-gradient(90deg,#075d55,#0c8377); margin:-10px -10px 10px; padding:8px 11px; border-radius:10px 10px 0 0; font-size:18px !important; }
-        .ref-picker .flex.flex-col { display:block; }
-        .ref-picker #openBetaLactamModalBtn { display:none; }
-        .ref-picker #antibioticGrid { grid-template-columns:1fr; gap:0; margin-top:8px; }
-        .ref-picker #antibioticGrid button { justify-content:flex-start; border-radius:0; border-width:0 0 1px; padding:7px 10px; font-size:16px; }
-        .ref-picker #antibioticGrid button:first-child { border-radius:8px 8px 0 0; }
-        .ref-picker #antibioticSearch { font-size:16px; }
-        .ref-arc { margin:0 !important; padding:12px !important; border-top:5px solid #0a7b70 !important; }
-        .ref-arc h2 { font-size:20px; color:#083f3a; }
-        .ref-arc > p { font-size:15px; }
-        .ref-arc .grid { gap:8px; }
-        .ref-arc #arcScoreResult, .ref-arc #arcticScoreResult { font-size:25px; }
-        .ref-dose { border:1px solid #c7eeea; border-radius:12px; background:#fff; padding:10px; max-height:620px; overflow:auto; box-shadow:0 2px 9px rgba(8,91,82,.045); }
-        .ref-dose > div { box-shadow:none !important; }
-        @media(min-width:1280px) { .ref-top { grid-template-columns:minmax(260px,.9fr) minmax(540px,1.65fr) minmax(320px,1.15fr); } .ref-mid { grid-template-columns:minmax(380px,1.55fr) minmax(260px,1fr) minmax(400px,1.65fr); } }
-        @media(min-width:760px) and (max-width:1279px) { .ref-top { grid-template-columns:1fr 1.6fr; } .ref-weight { grid-column:1/-1; } .ref-mid { grid-template-columns:1.45fr 1fr; } .ref-dose { grid-column:1/-1; } }
-        @media(max-width:1000px) { body.ref-interface header > div:first-child { align-items:stretch; flex-direction:column; } body.ref-interface header > div:first-child > div:nth-child(2) { width:100%; } body.ref-interface header > div:first-child > div:nth-child(2) > div { width:100%; flex-wrap:wrap; } body.ref-interface header a, body.ref-interface header button { flex:1 1 180px; max-width:none; } }
-        @media(max-width:759px) { body.ref-interface header > div:first-child { align-items:stretch; } body.ref-interface header > div:first-child > div:nth-child(2) > div { flex-direction:column; } body.ref-interface header a, body.ref-interface header button { width:100%; max-width:none; min-height:42px; } .ref-top,.ref-mid { grid-template-columns:1fr; } .ref-renal #renalEquationChoices { grid-template-columns:1fr; } .ref-mid > * { min-height:auto; } .ref-dose { max-height:520px; } }
-
-        /* Clinical typography specification — Sarabun only, 400/600/700 and no body text below 16px. */
-        body.ref-interface, body.ref-interface button, body.ref-interface input, body.ref-interface select, body.ref-interface textarea {
-            font-family:"Sarabun","TH Sarabun New","TH SarabunPSK",Tahoma,sans-serif !important;
-        }
-        body.ref-interface h1 { font-size:26px !important; font-weight:700 !important; }
-        body.ref-interface header h1 + p { font-size:16px !important; font-weight:400 !important; }
-        body.ref-interface h2 { font-size:20px !important; font-weight:700 !important; }
-        body.ref-interface h3, body.ref-interface h4 { font-size:18px !important; font-weight:600 !important; }
-        body.ref-interface label, body.ref-interface .renal-choice, body.ref-interface .clinical-metric > span { font-size:16px !important; font-weight:600 !important; }
-        body.ref-interface input, body.ref-interface select, body.ref-interface button, body.ref-interface a.inline-flex { font-size:16px !important; font-weight:600 !important; }
-        body.ref-interface p, body.ref-interface li, body.ref-interface span, body.ref-interface td, body.ref-interface th, body.ref-interface summary { font-size:16px; font-weight:400; }
-        body.ref-interface strong, body.ref-interface b { font-weight:600; }
-        body.ref-interface #crclResult, body.ref-interface #bsaEgfrResult, body.ref-interface #ckdepiResult,
-        body.ref-interface #arcScoreResult, body.ref-interface #arcticScoreResult,
-        body.ref-interface #bmiResult, body.ref-interface #abwResult, body.ref-interface #ibwResult, body.ref-interface #adjbwResult {
-            font-size:28px !important; font-weight:700 !important;
-        }
-        body.ref-interface footer, body.ref-interface footer p, body.ref-interface .text-xs, body.ref-interface .text-xs *,
-        body.ref-interface .text-\[11px\], body.ref-interface .text-\[11px\] *, body.ref-interface .text-\[12px\], body.ref-interface .text-\[12px\] * {
-            font-size:14px !important; font-weight:400 !important;
-        }
-        body.ref-interface .text-sm, body.ref-interface .text-sm * { font-size:16px !important; }
-        body.ref-interface .font-light, body.ref-interface [class*="font-light"] { font-weight:400 !important; }
-        @media(min-width:760px) { body.ref-interface h1 { font-size:30px !important; } }
-
-        /* Visual treatment for renal results and ARC. */
-        body.ref-interface .ref-renal { background:linear-gradient(135deg,#ffffff 0%,#effdfa 100%) !important; border-top:5px solid #0b756a; }
-        body.ref-interface .ref-renal > h2 { display:flex; align-items:center; gap:8px; color:#07584f !important; padding-bottom:8px; border-bottom:1px solid #ccefe9; }
-        body.ref-interface .ref-renal .renal-choice, body.ref-interface .ref-renal #bsaDetailsPanel { box-shadow:0 2px 7px rgba(10,113,103,.07); }
-        body.ref-interface .ref-renal #bsaDetailsPanel { background:#f7fbfc; }
-        body.ref-interface .ref-arc { padding:0 !important; overflow:hidden; border:1px solid #b8e8e1 !important; border-top:0 !important; background:#fff; }
-        body.ref-interface .ref-arc > div:first-child { margin:0 !important; padding:10px 14px; background:linear-gradient(100deg,#075d55,#0e8f82); border:0 !important; }
-        body.ref-interface .ref-arc > div:first-child h2 { color:#fff !important; }
-        body.ref-interface .ref-arc > div:first-child span { color:#d9fffa !important; }
-        body.ref-interface .ref-arc > p, body.ref-interface .ref-arc > .grid, body.ref-interface .ref-arc > #arcAlert, body.ref-interface .ref-arc > details { margin-left:14px; margin-right:14px; }
-        body.ref-interface .ref-arc > p { margin-top:12px; }
-        body.ref-interface .ref-arc #arcScoreResult, body.ref-interface .ref-arc #arcticScoreResult { color:#075d55; }
-        body.ref-interface .ref-arc #arcAlert { background:linear-gradient(100deg,#fff1f1,#ffe5e5); border-color:#fecaca; color:#991b1b; font-weight:600; }
-        body.ref-interface .ref-arc details { margin-bottom:14px; border-top-color:#ccefe9; }
-
-        /* Version 1 — keep the original TH Sarabun presentation. */
-        body.ref-interface, body.ref-interface button, body.ref-interface input, body.ref-interface select, body.ref-interface textarea {
-            font-family:"TH Sarabun New","TH SarabunPSK","Sarabun",Tahoma,sans-serif !important;
-        }
-        body.ref-interface .ref-renal { background:linear-gradient(135deg,#073f3b 0%,#086d63 54%,#0b8d7f 100%) !important; border-color:#0b756a; box-shadow:0 9px 20px rgba(7,93,85,.18); }
-        body.ref-interface .ref-renal > h2 { color:#d6fffa !important; border-color:rgba(204,251,241,.3); font-weight:600 !important; }
-        body.ref-interface .ref-renal > p { color:#d3f7f2 !important; }
-        body.ref-interface .ref-renal .renal-choice, body.ref-interface .ref-renal #bsaDetailsPanel { background:rgba(255,255,255,.12); border-color:rgba(204,251,241,.3); color:#fff; }
-        body.ref-interface .ref-renal .renal-choice:has(input:checked) { background:rgba(22,163,74,.26); border-color:#5eead4; }
-        body.ref-interface .ref-renal .renal-choice span:first-of-type > span:nth-child(2), body.ref-interface .ref-renal #bsaDetailsPanel .text-xl { color:#fff !important; font-weight:900 !important; }
-        body.ref-interface .ref-renal #bsaDetailsPanel .text-teal-100 { color:#d3f7f2 !important; }
-        body.ref-interface .ref-renal #renalComparisonStatus { background:#d9fae5; color:#064e3b; border-color:#86efac; }
-        body.ref-interface #crclResult, body.ref-interface #bsaEgfrResult, body.ref-interface #ckdepiResult { font-weight:900 !important; }
-        body.ref-interface .arc-risk-visual { margin:12px 14px; border:1px solid #fca5a5; border-radius:13px; background:linear-gradient(105deg,#fff0f0,#ffe0e0); padding:12px; display:grid; grid-template-columns:1.2fr 1fr; gap:12px; align-items:center; }
-        body.ref-interface .arc-risk-main { display:flex; align-items:center; gap:10px; }
-        body.ref-interface .arc-risk-gauge { font-size:38px; line-height:1; }
-        body.ref-interface .arc-risk-title { font-size:18px; font-weight:700; color:#7f1d1d; }
-        body.ref-interface .arc-risk-badge { display:inline-block; margin-top:5px; padding:5px 15px; border-radius:999px; background:#c91c3d; color:#fff; font-size:20px; font-weight:700; }
-        body.ref-interface .arc-risk-checks { border-left:1px solid #fb7185; padding-left:14px; }
-        body.ref-interface .arc-risk-checks div { margin:4px 0; font-size:16px; font-weight:600; color:#7f1d1d; }
-        body.ref-interface .arc-risk-checks div::before { content:'✓'; display:inline-block; color:#be123c; font-size:21px; font-weight:900; margin-right:7px; }
-        body.ref-interface .arc-risk-visual.is-low { background:linear-gradient(105deg,#effdf7,#d7f9e6); border-color:#86efac; }
-        body.ref-interface .arc-risk-visual.is-low .arc-risk-title, body.ref-interface .arc-risk-visual.is-low .arc-risk-checks div { color:#166534; }
-        body.ref-interface .arc-risk-visual.is-low .arc-risk-badge { background:#15803d; }
-        body.ref-interface .arc-risk-visual.is-low .arc-risk-checks { border-color:#86efac; }
-        @media(max-width:600px) { body.ref-interface .arc-risk-visual { grid-template-columns:1fr; } body.ref-interface .arc-risk-checks { border-left:0; border-top:1px solid #fb7185; padding:8px 0 0; } }
-        /* Version 2 — typography comparison using Noto Sans Thai Looped. */
-        body.ref-interface.noto-interface, body.ref-interface.noto-interface button, body.ref-interface.noto-interface input, body.ref-interface.noto-interface select, body.ref-interface.noto-interface textarea {
-            font-family:"Noto Sans Thai Looped","Sarabun",Tahoma,sans-serif !important;
-        }
-        /* Version 2 balance: ARC is narrower and the antimicrobial picker has more usable room. */
-        @media(min-width:1280px) {
-            body.ref-interface.noto-interface .ref-mid {
-                grid-template-columns:minmax(310px,1.15fr) minmax(300px,1.15fr) minmax(470px,1.75fr);
-            }
-        }
-        @media(min-width:760px) and (max-width:1279px) {
-            body.ref-interface.noto-interface .ref-mid { grid-template-columns:minmax(300px,1.05fr) minmax(320px,1.25fr); }
-        }
-        body.ref-interface.noto-interface .ref-arc { max-height:575px; overflow:auto; }
-        body.ref-interface.noto-interface .ref-picker h2 { font-size:20px !important; font-weight:700 !important; line-height:1.2; }
-        body.ref-interface.noto-interface .ref-picker #antibioticSearch { font-size:16px !important; font-weight:600 !important; }
-        body.ref-interface.noto-interface .ref-picker #antibioticSearchStatus { font-size:16px !important; font-weight:400 !important; }
-        body.ref-interface.noto-interface .ref-picker #antibioticGrid button { font-size:16px !important; font-weight:600 !important; line-height:1.28; padding:9px 11px; }
-        body.ref-interface.noto-interface .ref-picker .text-\[11px\] { font-size:14px !important; font-weight:600 !important; }
-        /* Renal-estimate cards: keep the two dose-selection equations together and easy to scan. */
-        body.ref-interface.noto-interface .ref-renal > h2 { font-size:20px !important; font-weight:700 !important; }
-        body.ref-interface.noto-interface .ref-renal #cgChoiceCard { grid-column:1; grid-row:1; }
-        body.ref-interface.noto-interface .ref-renal #bsaChoiceCard { grid-column:2; grid-row:1; }
-        body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel { grid-column:3; grid-row:1; }
-        body.ref-interface.noto-interface .ref-renal .renal-choice {
-            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; text-align:center;
-        }
-        body.ref-interface.noto-interface .ref-renal .renal-choice input { margin:0; }
-        body.ref-interface.noto-interface .ref-renal .renal-choice span:first-of-type { text-align:center; width:100%; }
-        body.ref-interface.noto-interface .ref-renal .renal-choice span:first-of-type > span:nth-child(2),
-        body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel .text-xl {
-            font-size:34px !important; line-height:1.05; font-weight:900 !important;
-        }
-        body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel { text-align:center; }
-        body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel > div:first-child {
-            justify-content:center !important; text-align:center; flex-direction:column; gap:3px;
-        }
-        body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel > div { text-align:center; }
-        @media(max-width:759px) {
-            body.ref-interface.noto-interface .ref-renal #cgChoiceCard,
-            body.ref-interface.noto-interface .ref-renal #bsaChoiceCard,
-            body.ref-interface.noto-interface .ref-renal #bsaDetailsPanel { grid-column:auto; grid-row:auto; }
-        }
+        /* Fosfomycin Tables */
+        #fos-three-source { font-size: 16.5px; line-height: 1.5; color: #1e293b; min-width: 0; }
+        #fos-three-source h3, .fos-thai-studies h3, .fos-summary h3 { font-size: 20px; font-weight: 800; color: #115e59; margin: 4px 0; }
+        #fos-three-source h4 { font-size: 18px; font-weight: 800; color: #115e59; margin-bottom: 6px; }
+        #fos-three-source p { margin: 6px 0; }
+        .fos-panel, .fos-thai-studies, .fos-summary { background: #f0fdfa; border: 1.5px solid #99d6ce; border-radius: 14px; padding: 16px; }
+        .fos-tag { font-size: 14.5px; font-weight: 800; color: #0f766e; letter-spacing: .04em; }
+        .fos-caution { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        .fos-context { background: #e2e8f0; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        .fos-pair { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        .fos-card { background: white; padding: 16px; border: 1.5px solid #cbd5e1; border-radius: 12px; min-width: 0; margin: 10px 0; }
+        .fos-metric { color: #115e59; background: #ccfbf1; padding: 7px 12px; border-radius: 8px; font-weight: 800; }
+        .fos-scroll { overflow-x: auto; max-width: 100%; margin: 10px 0; }
+        #fos-three-source table, .fos-summary table { border-collapse: collapse; width: 100%; font-size: 16.5px; min-width: 420px; }
+        .fos-summary table { min-width: 580px; }
+        #fos-three-source th, #fos-three-source td, .fos-summary th, .fos-summary td { padding: 9px 11px; text-align: left; vertical-align: top; border: 1px solid #cbd5e1; }
+        #fos-three-source thead, .fos-summary thead { background: #115e59; color: white; }
+        #fos-three-source tbody th, .fos-summary tbody th { background: #f1f5f9; font-weight: 700; }
+        #fos-three-source footer, .fos-summary footer { font-size: 15.5px; border-top: 1px solid #cbd5e1; padding-top: 10px; margin-top: 12px; overflow-wrap: anywhere; }
+        #fos-three-source a { color: #0369a1; text-decoration: underline; }
+        .fos-thai-studies > header, .fos-summary > header { border-bottom: 1.5px solid #99d6ce; padding-bottom: 10px; margin-bottom: 12px; }
     </style>
 </head>
-<body class="ref-interface noto-interface bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="ref-interface bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
     <!-- TOP NAVIGATION BAR / HEADER -->
     <header class="bg-teal-700 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div class="flex items-center gap-3">
-                <img src="wch-logo.jpg" alt="โลโก้โรงพยาบาลวิเชียรบุรี" class="hospital-logo" />
+                <img src="data:image/jpeg;base64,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" alt="โลโก้โรงพยาบาลวิเชียรบุรี" class="hospital-logo" />
                 <div>
-                    <h1 class="text-lg md:text-xl font-bold tracking-tight">ระบบคำนวณขนาดยาต้านจุลชีพตามการทำงานของไต</h1>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">คำแนะนำขนาดยาต้านจุลชีพตามการทำงานของไต</h1>
                     <p class="text-xs text-teal-100 font-medium mt-0.5">โรงพยาบาลวิเชียรบุรี | Antimicrobial Renal-Dose Calculator</p>
                 </div>
             </div>
             <div class="flex flex-col items-stretch md:items-end gap-2 w-full md:w-auto">
-                <!-- ปุ่มกลุ่มทางด้านบนขวา -->
                 <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
-                    <!-- ปุ่มใหม่: แนวทางการใช้ยาต้านจุลชีพ (วางด้านหน้าคำแนะนำการใช้ยาต้านจุลชีพ) -->
-                    <a href="https://aspwichianburi.vercel.app//" 
+                    <a href="https://asp2-six.vercel.app/" 
                        target="_blank" 
                        class="inline-flex items-center justify-center gap-1.5 bg-white text-teal-800 hover:bg-teal-50 active:bg-teal-100 font-bold text-xs px-3 py-2 rounded-lg shadow-sm border border-teal-100 transition-all text-center">
                         🌐 แนวทางการใช้ยาต้านจุลชีพ
@@ -339,7 +675,7 @@
     <!-- MAIN INTERACTIVE SECTION -->
     <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow w-full">
         
-        <!-- LEFT PANEL: PATIENT PARAMETERS (5 Columns) -->
+        <!-- LEFT PANEL: PATIENT PARAMETERS -->
         <section class="lg:col-span-5 space-y-6">
             
             <!-- Patient Demographics Input Card -->
@@ -350,38 +686,39 @@
                 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">เพศ (Sex)</label>
+                        <label for="sex" class="block text-xs font-semibold text-slate-500 mb-1">เพศ (Sex)</label>
                         <select id="sex" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-teal-600 transition-all">
                             <option value="male">ชาย (Male)</option>
                             <option value="female">หญิง (Female)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">อายุ (Age - ปี)</label>
+                        <label for="age" class="block text-xs font-semibold text-slate-500 mb-1">อายุ (Age - ปี)</label>
                         <input type="number" id="age" value="65" min="1" max="120" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-teal-600 transition-all">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">น้ำหนัก (Weight - kg)</label>
+                        <label for="weight" class="block text-xs font-semibold text-slate-500 mb-1">น้ำหนัก (Weight - kg)</label>
                         <input type="number" id="weight" value="60" min="1" max="300" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-teal-600 transition-all">
                     </div>
                     <div>
-                    <label for="height" class="block text-xs font-semibold text-slate-600 uppercase mb-1">ส่วนสูง (Height - cm) <span class="normal-case font-normal">ไม่บังคับ</span></label>
+                        <label for="height" class="block text-xs font-semibold text-slate-600 mb-1">ส่วนสูง (Height - cm) <span>(ไม่บังคับ)</span></label>
                         <input type="number" id="height" value="165" min="100" max="250" step="0.1" placeholder="เว้นว่างได้" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-teal-600 transition-all">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Scr (mg/dL)</label>
+                        <label for="scr" class="block text-xs font-semibold text-slate-500 mb-1">SCr (mg/dL)</label>
                         <input type="number" id="scr" value="1.5" step="0.1" min="0.1" max="15" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-teal-600 transition-all">
                     </div>
                 </div>
 
                 <p id="inputWarning" role="alert" aria-live="polite" class="hidden mt-3 text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-3"></p>
                 <p id="heightOptionalNote" class="hidden mt-3 text-sm font-semibold text-sky-800 bg-sky-50 border border-sky-200 rounded-lg p-3">ไม่ได้กรอกส่วนสูง: ระบบจะแสดงเฉพาะ Cockcroft–Gault โดยใช้ Actual Body Weight (ABW)</p>
+                
                 <!-- Hemodialysis Modifier Box Checkbox -->
                 <div class="mt-5 p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 shadow-2xs">
-                    <input type="checkbox" id="hdCheckbox" class="mt-1 w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer">
+                    <input type="checkbox" id="hdCheckbox" class="mt-1.5 w-5 h-5 accent-teal-700 border-slate-300 rounded focus:ring-teal-500 cursor-pointer flex-none">
                     <label for="hdCheckbox" class="cursor-pointer select-none">
                         <span class="block text-sm font-bold text-amber-900">ผู้ป่วยได้รับการบำบัดทดแทนไต (Maintenance Hemodialysis)</span>
-                        <span class="block text-xs text-amber-700 mt-0.5">เปิดตัวเลือกนี้เพื่อระบุสถานะล้างไตระบบฟอกเลือด ซึ่งระบบจะแนะนำขนาดยาสำหรับ Hemodialysis โดยตรง</span>
+                        <span class="block text-xs text-amber-800 mt-0.5 leading-snug">เปิดตัวเลือกนี้เพื่อระบุสถานะล้างไตระบบฟอกเลือด ซึ่งระบบจะแนะนำขนาดยาสำหรับ Hemodialysis โดยตรง</span>
                     </label>
                 </div>
             </div>
@@ -438,8 +775,7 @@
                 </div>
             </div>
 
-
-            <!-- ARC screening: after kidney estimates, before medication choice -->
+            <!-- ARC screening -->
             <section id="arcPanel" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4" aria-labelledby="arcTitle">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                 <h2 id="arcTitle" class="text-lg font-bold text-slate-900">🧭 ARC Risk Assessment</h2>
@@ -447,9 +783,9 @@
               </div>
               <p class="text-sm text-slate-700">ประเมินความเสี่ยง Augmented Renal Clearance (ARC) โดยใช้ ARC score; ในผู้ป่วย trauma ICU สามารถดู ARCTIC score เพิ่มเติมได้</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="flex items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm font-semibold"><input id="arcTrauma" type="checkbox" class="h-5 w-5 accent-teal-700"> มีประวัติ Trauma / Trauma ICU</label>
+                <label class="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 p-3 text-sm font-semibold cursor-pointer"><input id="arcTrauma" type="checkbox" class="h-5 w-5 accent-teal-700"> มีประวัติ Trauma / Trauma ICU</label>
                 <label class="block text-sm font-semibold text-slate-800">SOFA score (0–24)
-                  <input id="arcSofa" type="number" min="0" max="24" step="1" placeholder="ระบุ SOFA score" class="block mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-base">
+                  <input id="arcSofa" type="number" min="0" max="24" step="1" placeholder="ระบุ SOFA score" class="block mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-base font-bold">
                 </label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -480,15 +816,15 @@
               </details>
             </section>
 
-            <!-- ปุ่มประเมินความพึงพอใจของผู้ใช้ (วางใต้กล่องผลการคำนวณการทำงานของไตอัตโนมัติ) -->
-            <div class="pt-2">
-                <button id="openFeedbackModalBtn" class="w-full bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm border border-teal-500 flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <!-- ปุ่มประเมินความพึงพอใจของผู้ใช้ -->
+            <div class="pt-1">
+                <button id="openFeedbackModalBtn" class="w-full bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white font-bold text-base py-3 px-4 rounded-xl shadow-sm border border-teal-600 flex items-center justify-center gap-2 transition-all cursor-pointer">
                     <span>📋</span> ประเมินความพึงพอใจของผู้ใช้
                 </button>
             </div>
         </section>
         
-        <!-- RIGHT PANEL: ANTIBIOTIC LIBRARY AND DOSING REFERENCE DISPLAY (7 Columns) -->
+        <!-- RIGHT PANEL: ANTIBIOTIC LIBRARY AND DOSING REFERENCE DISPLAY -->
         <section class="lg:col-span-7 space-y-6">
             
             <!-- Antibiotic Selection Panel -->
@@ -498,25 +834,23 @@
                         <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
                             <span class="text-teal-600">💊</span> เลือกยาต้านจุลชีพที่ต้องการใช้ (Select Antimicrobial)
                         </h2>
-                        <!-- ย้าย Data Sources แท็กมาไว้ใต้หัวข้อตรงนี้ -->
                         <div class="mt-1.5 inline-block bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
                             📦 Data Sources: Lexidrug, Sanford, Micromedex
                         </div>
                     </div>
-                    <!-- ปุ่มเปิด Modal คำแนะนำ Beta-lactams -->
                     <button id="openBetaLactamModalBtn" class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 hover:bg-sky-100 font-bold text-xs px-3 py-1.5 rounded-lg border border-sky-200 transition-all cursor-pointer">
                         <span>💡</span> คำแนะนำการบริหารยากลุ่ม Beta-lactams
                     </button>
                 </div>
 
-                <div class="mt-4">
+                <div class="mt-3">
                     <label for="antibioticSearch" class="sr-only">ค้นหาชื่อยา</label>
                     <input id="antibioticSearch" type="search" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาชื่อยา เช่น mero, coli, fosfo" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-teal-600" />
-                    <p id="antibioticSearchStatus" class="mt-2 text-xs text-slate-500" aria-live="polite">แสดงยา 8 รายการ</p>
+                    <p id="antibioticSearchStatus" class="mt-1.5 text-xs text-slate-500" aria-live="polite">แสดงยา 10 รายการ</p>
                 </div>
                 <p id="antibioticNoResults" class="hidden mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">ไม่พบชื่อยาที่ค้นหา</p>
-                <div id="antibioticGrid" class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <!-- Buttons are injected dynamically inside the core JavaScript Engine -->
+                <div id="antibioticGrid" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <!-- Buttons injected dynamically -->
                 </div>
             </div>
 
@@ -533,7 +867,6 @@
     <!-- MODAL POPUP 1: คำแนะนำการบริหารยากลุ่ม BETA-LACTAMS -->
     <div id="betaLactamModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
-            <!-- Modal Header -->
             <div class="bg-teal-700 text-white px-6 py-4 flex justify-between items-center">
                 <h3 class="text-base md:text-lg font-bold flex items-center gap-2">
                     <span>💉</span> คำแนะนำการบริหารยากลุ่ม Beta-lactams แบบ Prolonged Infusion
@@ -541,7 +874,6 @@
                 <button id="closeBetaLactamModalBtn" class="text-teal-100 hover:text-white text-2xl font-bold cursor-pointer leading-none">&times;</button>
             </div>
             
-            <!-- Modal Body (Scrollable) -->
             <div class="p-6 overflow-y-auto space-y-5 text-xs md:text-sm text-slate-700 leading-relaxed">
                 <div class="bg-sky-50 border-l-4 border-sky-500 p-3.5 rounded-r-lg">
                     <h4 class="font-bold text-sky-900 text-sm">🎯 เป้าหมายการรักษา (Therapeutic Goal):</h4>
@@ -573,7 +905,7 @@
                     <h4 class="font-bold text-slate-900 mb-1 text-sm border-b pb-1">⏱️ วิธีการบริหารยา (Administration Strategy):</h4>
                     <ul class="list-disc pl-5 space-y-1.5 mt-2">
                         <li><strong>Loading Dose:</strong> บริหารยาแบบ Loading dose (drip 30 นาที) ในเข็มแรกเสมอ</li>
-                        <li><strong>Maintenance Dose:</strong> บริหารยาภายใน 3-4 ชั่วโมง หลังจากการให้ Loading dose แบบ Prolonged infusion[cite: 2] ดังนี้:
+                        <li><strong>Maintenance Dose:</strong> บริหารยาภายใน 3-4 ชั่วโมง หลังจากการให้ Loading dose แบบ Prolonged infusion ดังนี้:
                             <ul class="list-circle pl-5 mt-1 space-y-1 text-teal-800 font-semibold">
                                 <li>• Meropenem: Drip &gt; 3 ชั่วโมง</li>
                                 <li>• Imipenem/Cilastatin: Drip &gt; 3 ชั่วโมง</li>
@@ -610,7 +942,6 @@
                 </div>
             </div>
             
-            <!-- Modal Footer -->
             <div class="bg-slate-100 px-6 py-3 border-t border-slate-200 text-right">
                 <button id="closeBetaLactamModalFooterBtn" class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer transition-all">
                     ตกลง / ปิดหน้าต่าง
@@ -622,7 +953,6 @@
     <!-- MODAL POPUP 2: แบบประเมินความพึงพอใจของผู้ใช้ -->
     <div id="feedbackModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200">
-            <!-- Modal Header -->
             <div class="bg-teal-700 text-white px-6 py-4 flex justify-between items-center">
                 <div>
                     <h3 class="text-base font-bold">แบบประเมินความพึงพอใจการใช้งานระบบ</h3>
@@ -631,9 +961,7 @@
                 <button id="closeFeedbackModalBtn" class="text-teal-100 hover:text-white text-2xl font-bold cursor-pointer leading-none">&times;</button>
             </div>
 
-            <!-- Modal Form Body -->
             <form id="feedbackForm" class="p-6 space-y-4 text-xs md:text-sm">
-                <!-- 1. ความสะดวกในการใช้งาน -->
                 <div class="space-y-1.5">
                     <label class="font-bold text-slate-800 block">1. ความสะดวกในการใช้งานระบบ</label>
                     <div class="rating-options">
@@ -646,7 +974,6 @@
                     <div class="flex justify-between text-[10px] text-slate-400 px-1"><span>น้อยที่สุด</span><span>มากที่สุด</span></div>
                 </div>
 
-                <!-- 2. ความสวยงาม -->
                 <div class="space-y-1.5">
                     <label class="font-bold text-slate-800 block">2. ความสวยงามและความเป็นระเบียบของหน้าจอ</label>
                     <div class="rating-options">
@@ -659,7 +986,6 @@
                     <div class="flex justify-between text-[10px] text-slate-400 px-1"><span>น้อยที่สุด</span><span>มากที่สุด</span></div>
                 </div>
 
-                <!-- 3. เนื้อหา -->
                 <div class="space-y-1.5">
                     <label class="font-bold text-slate-800 block">3. ความถูกต้องและความสมบูรณ์ของเนื้อหา</label>
                     <div class="rating-options">
@@ -672,13 +998,11 @@
                     <div class="flex justify-between text-[10px] text-slate-400 px-1"><span>น้อยที่สุด</span><span>มากที่สุด</span></div>
                 </div>
 
-                <!-- 4. ข้อเสนอแนะ -->
                 <div class="space-y-1.5">
                     <label class="font-bold text-slate-800 block" for="feedbackText">4. ข้อเสนอแนะเพิ่มเติม / สิ่งที่ต้องการให้ปรับปรุง</label>
                     <textarea id="feedbackText" name="feedback" rows="3" placeholder="ระบุความคิดเห็นของคุณที่นี่ (ถ้ามี)..." class="w-full border border-slate-300 rounded-lg p-2.5 text-xs focus:outline-teal-600 focus:ring-1 focus:ring-teal-600 resize-y"></textarea>
                 </div>
 
-                <!-- Footer Buttons -->
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" id="cancelFeedbackBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-4 py-2 rounded-lg cursor-pointer transition-all">ยกเลิก</button>
                     <button type="submit" id="btnSubmitFeedback" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-2 rounded-lg cursor-pointer transition-all">ส่งแบบประเมิน</button>
@@ -687,10 +1011,9 @@
         </div>
     </div>
 
-    <!-- MODAL POPUP 3: ค้นหายาต้านจุลชีพที่ครอบคลุมเชื้อก่อโรค (Antimicrobial Spectrum Search) -->
+    <!-- MODAL POPUP 3: ค้นหายาต้านจุลชีพที่ครอบคลุมเชื้อก่อโรค -->
     <div id="spectrumModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
-            <!-- Modal Header -->
             <div class="bg-teal-700 text-white px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-3">
                     <div class="bg-teal-600 p-2 rounded-lg text-xl">🦠</div>
@@ -705,9 +1028,7 @@
                 </div>
             </div>
             
-            <!-- Modal Body (Scrollable) -->
             <div class="p-6 overflow-y-auto space-y-6 text-xs md:text-sm text-slate-700 leading-relaxed bg-slate-50 flex-grow">
-                <!-- Search Card -->
                 <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
                     <label for="pathogen" class="block font-bold text-slate-900 mb-2">พิมพ์ชื่อเชื้อโรค (ภาษาอังกฤษ)</label>
                     <div class="flex gap-2 flex-wrap">
@@ -760,45 +1081,15 @@
     </div>
 
     <!-- SYSTEM GLOBAL FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-12 border-t border-slate-800">
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-8 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 text-center space-y-1">
             <p><strong>Clinical Decision Support Tool Disclaimer:</strong> This application provides antibiotic renal dosage recommendations based on clinical guidelines. Final clinical decisions must be evaluated by attending physicians and clinical pharmacists.</p>
             <p class="text-slate-600">&copy; 2026 Pharmacy Department, Wichianburi Hospital. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- INTERACTIVE CALCULATION ENGINE & COMPREHENSIVE DOSING CLINICAL DATABASE -->
-    <!-- Static deployment: medicine data is maintained in this HTML file. -->
-    <!-- Legacy Netlify admin markup is intentionally disabled for the static Vercel release.
-    <div id="adminModal" hidden aria-hidden="true">
-        <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
-            <div class="sticky top-0 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-                <div><h2 id="adminTitle" class="text-lg font-bold text-slate-900">Admin update workspace</h2><p class="text-sm text-slate-500">จัดเตรียมข้อมูลเพื่อทบทวนก่อนปรับฐานข้อมูลยา</p></div>
-                <button id="closeAdminModalBtn" type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="ปิด">✕</button>
-            </div>
-            <div id="adminGate" class="m-6 rounded-xl border border-teal-200 bg-teal-50 p-5 text-sm text-teal-950">
-                <h3 class="font-bold text-base">ต้องเข้าสู่ระบบสำหรับผู้ดูแล</h3>
-                <p id="adminGateMessage" class="mt-2">เข้าสู่ระบบด้วย Netlify Identity เพื่อเปิด Admin update workspace</p>
-                <button id="adminLoginBtn" type="button" class="mt-4 rounded-lg bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800">เข้าสู่ระบบ Admin</button>
-            </div>
-            <div id="adminProtectedContent" class="hidden">
-            <form id="adminUpdateForm" class="space-y-4 p-6">
-                <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>เฉพาะผู้ดูแล:</strong> ข้อมูลนี้เป็นฉบับร่างในเบราว์เซอร์เครื่องนี้เท่านั้น และยังไม่เปลี่ยนคำแนะนำขนาดยาที่เผยแพร่จนกว่าจะผ่านการตรวจทานทางคลินิก</div>
-                <details class="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-950" open><summary class="cursor-pointer font-bold">วิธีใช้ Admin update workspace</summary><ol class="mt-2 list-decimal space-y-1 pl-5"><li>เลือกไฟล์ Word/PDF ที่มีข้อมูลชื่อยา ขนาดยา และ references ครบถ้วน</li><li>หากไฟล์เดียวมีหลายตัวยา <strong>ไม่ต้องกรอกชื่อยาทุกตัว</strong>; ระบุเพียงชื่อเอกสารหรือขอบเขตของการปรับปรุงในช่องด้านล่าง (หรือเว้นว่างได้)</li><li>ระบบไม่อ่านหรือเปลี่ยนขนาดยาอัตโนมัติ: ผู้ทบทวนต้องตรวจข้อมูลในเอกสารก่อนปรับฐานข้อมูลยา</li><li>บันทึกฉบับร่างเพื่อเก็บรายการอ้างอิงในเบราว์เซอร์ แล้วส่งออก JSON เมื่อต้องการส่งต่อรายการให้ผู้ดูแลเว็บพร้อมแนบไฟล์ต้นฉบับ</li></ol><p class="mt-2 text-xs">ไฟล์ JSON เก็บข้อมูลคำขอและชื่อไฟล์เท่านั้น ไม่ได้บรรจุไฟล์ Word/PDF จึงต้องแนบเอกสารต้นฉบับร่วมด้วย</p></details>
-                <label class="block text-sm font-semibold text-slate-700">ชื่อเอกสารหรือขอบเขตการปรับปรุง <span class="font-normal">(ไม่บังคับ)</span><input id="adminDocumentTitle" maxlength="160" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" placeholder="เช่น Updated renal dosing: cefixime, levofloxacin และ ciprofloxacin" /></label>
-                <label class="block text-sm font-semibold text-slate-700">หมายเหตุสำหรับผู้ทบทวน <span class="font-normal">(ไม่บังคับ)</span><textarea id="adminNotes" rows="3" maxlength="1000" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" placeholder="ระบุสิ่งที่ต้องการปรับ หรือข้อสังเกตเกี่ยวกับเอกสาร"></textarea></label>
-                <label class="admin-file-label" for="adminFiles"><span>📎 แนบเอกสารประกอบ<br><span class="text-xs font-normal">PDF, DOCX, XLSX, CSV, TXT หรือ JSON</span></span><input id="adminFiles" type="file" class="sr-only" multiple required accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json" /></label>
-                <p id="adminFileStatus" class="text-sm text-slate-500" aria-live="polite">ยังไม่ได้เลือกเอกสาร</p>
-                <div class="flex flex-wrap justify-end gap-2"><button id="exportAdminDraftsBtn" type="button" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">ส่งออกฉบับร่าง JSON</button><button type="submit" class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800">บันทึกฉบับร่าง</button></div>
-            </form>
-            <div class="border-t border-slate-200 px-6 py-5"><h3 class="font-bold text-slate-900">ฉบับร่างที่บันทึกไว้ในเบราว์เซอร์</h3><div id="adminDraftList" class="mt-3 space-y-2"><p class="text-sm text-slate-500">ยังไม่มีฉบับร่าง</p></div></div>
-            </div>
-        </div>
-    </div>
-    -->
-
     <script>
-        // Responsive reference dashboard: only changes presentation; clinical IDs and calculation logic remain intact.
+        // Responsive reference dashboard layout builder
         (() => {
             const main = document.querySelector('main');
             const patientSection = main?.children[0];
@@ -815,7 +1106,6 @@
             const equationChoices = document.getElementById('renalEquationChoices');
             if (!patientCard || !renalCard || !picker || !dosingDeck || !weightPanel || !arcPanel || !bsaDetails || !equationChoices) return;
 
-            // Make all three renal estimates visible side-by-side, while keeping both dose-selection radios working.
             bsaDetails.remove();
             equationChoices.insertBefore(bsaDetails, equationChoices.children[1]);
             weightPanel.remove();
@@ -854,17 +1144,14 @@
             const dashboard = document.createElement('div'); dashboard.className = 'ref-dashboard';
             const top = document.createElement('div'); top.className = 'ref-top';
             const middle = document.createElement('div'); middle.className = 'ref-mid';
-            const evidence = document.createElement('aside'); evidence.className = 'ref-card ref-evidence';
-            evidence.innerHTML = `<h2>📖 หลักฐาน/แหล่งอ้างอิง<br><span class="text-sm font-normal">(Evidence &amp; Reference)</span></h2><h3>🎯 แหล่งอ้างอิงหลัก</h3><ul class="list-disc pl-5"><li>แนวทางการใช้ยาต้านจุลชีพของโรงพยาบาล</li><li>คู่มือการให้ยากลุ่ม β-lactam และ prolonged infusion</li><li>Sanford Guide, Lexidrug และ Micromedex</li><li>เอกสารกำกับยาและแหล่งอ้างอิงรายยา</li></ul><h3>📄 สรุปหลักฐานสำคัญ</h3><ul class="list-disc pl-5"><li>ARC พบได้ในผู้ป่วยวิกฤต/บาดเจ็บรุนแรง และสัมพันธ์กับระดับยาต่ำกว่าที่ต้องการ</li><li>พิจารณาการให้ยาขนาดเหมาะสมร่วมกับ prolonged/continuous infusion ตามข้อบ่งใช้</li><li>ควรพิจารณา TDM เมื่อทำได้เพื่อเพิ่มประสิทธิผลและความปลอดภัย</li></ul><a class="mt-3 block rounded-lg border border-teal-200 bg-teal-50 p-2 text-center font-bold text-teal-800" href="https://drive.google.com/drive/folders/1WuIkz6m7udY3wBetW-EQdDHsv-qMqBsU?usp=sharing" target="_blank" rel="noopener">ดูรายละเอียดแนวทางและเอกสารอ้างอิงฉบับเต็ม ↗</a>`;
             top.append(patientCard, renalCard, weightPanel);
-            // ARC อยู่ซ้ายสุด; กล่องค้นหา/เลือกยาอยู่ติดกับคำแนะนำขนาดยา
             middle.append(arcPanel, picker, dosingDeck);
             dashboard.append(top, middle);
             if (feedback) dashboard.append(feedback);
             main.replaceChildren(dashboard);
         })();
 
-        // --- 1. GLOBAL COMPREHENSIVE CLINICAL DATABASE MATRIX (ALL ENGLISH RECOMMENDATIONS) ---
+        // --- 1. GLOBAL COMPREHENSIVE CLINICAL DATABASE MATRIX ---
         const antibioticDatabase = [
             {
                 id: "meropenem",
@@ -1278,13 +1565,13 @@
         const FORMULARY_DRUG_IDS = ['meropenem', 'imipenem', 'piptazo', 'colistin', 'fosfomycin', 'levofloxacin', 'ciprofloxacin', 'cefixime', 'oseltamivir', 'norfloxacin'];
         const FORMULARY_LABELS = {meropenem:'Meropenem', imipenem:'Imipenem/cilastatin', piptazo:'Piperacillin/tazobactam', colistin:'Colistin', fosfomycin:'Fosfomycin', levofloxacin:'Levofloxacin', ciprofloxacin:'Ciprofloxacin', cefixime:'Cefixime', oseltamivir:'Oseltamivir', norfloxacin:'Norfloxacin'};
 
-        // Modal 1 Elements (Beta-Lactams)
+        // Modal 1 Elements
         const betaLactamModal = document.getElementById('betaLactamModal');
         const openBetaLactamModalBtn = document.getElementById('openBetaLactamModalBtn');
         const closeBetaLactamModalBtn = document.getElementById('closeBetaLactamModalBtn');
         const closeBetaLactamModalFooterBtn = document.getElementById('closeBetaLactamModalFooterBtn');
 
-        // Modal 2 Elements (Feedback)
+        // Modal 2 Elements
         const feedbackModal = document.getElementById('feedbackModal');
         const openFeedbackModalBtn = document.getElementById('openFeedbackModalBtn');
         const closeFeedbackModalBtn = document.getElementById('closeFeedbackModalBtn');
@@ -1342,7 +1629,6 @@
             });
         });
 
-        // Helper function for formatting CrCl ranges
         function formatCrClLabel(range) {
             if (range.label) return range.label;
             if (range.isArcRow || range.min >= 130) {
@@ -1354,7 +1640,6 @@
             return range.min + " to " + range.max;
         }
 
-        // Render target setup for primary controls buttons interaction deck
         function initGridButtons() {
             const query = (elAntibioticSearch?.value || '').trim().toLocaleLowerCase('th-TH');
             const visibleDrugs = FORMULARY_DRUG_IDS.map(id => antibioticDatabase.find(ab => ab.id === id)).filter(Boolean).filter(ab => (FORMULARY_LABELS[ab.id] || ab.name).toLocaleLowerCase('th-TH').includes(query));
@@ -1362,7 +1647,7 @@
             visibleDrugs.forEach(ab => {
                 const btn = document.createElement('button');
                 btn.id = `btn-${ab.id}`;
-                btn.className = "text-left p-2.5 border border-slate-200 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-teal-50 hover:border-teal-300 transition-all cursor-pointer block truncate shadow-2xs";
+                btn.className = "text-left p-3 border border-slate-300 rounded-xl text-base font-bold bg-white hover:bg-teal-50 hover:border-teal-400 transition-all cursor-pointer block truncate shadow-2xs";
                 btn.innerHTML = `<span class="text-slate-900 font-bold block">${FORMULARY_LABELS[ab.id] || ab.name}</span>`;
                 btn.onclick = () => selectAntibiotic(ab.id);
                 elAntibioticGrid.appendChild(btn);
@@ -1429,9 +1714,8 @@
             document.getElementById('adjbwResult').textContent = hasHeight ? show(adjbw) : '--';
             document.getElementById('dosingWeightResult').textContent = `${weightKind} = ${show(dosingWeight)} kg`;
             document.getElementById('dosingWeightAdvice').textContent = `${category} — ${reasoning}`;
-            // Cockcroft–Gault using selected body weight (mL/min).
+
             const crcl = ((140 - age) * dosingWeight / (72 * scr)) * (sex === 'female' ? 0.85 : 1);
-            // CKD-EPI 2021 creatinine equation (race-free, indexed to 1.73 m²).
             const kappa = sex === 'female' ? 0.7 : 0.9;
             const alpha = sex === 'female' ? -0.241 : -0.302;
             const ratio = scr / kappa;
@@ -1456,9 +1740,6 @@
             return { crcl: finalCrcl, egfr: finalEgfr, bsaEgfr: finalBsaEgfr, bsa, isHd, valid: true, bmi, abw, ibw, adjbw, dosingWeight, weightKind, rawCrcl: crcl, rawBsaEgfr: bsaEgfr };
         }
 
-
-        // ARC and ARCTIC screening based on Chen & Nicolau (2020).
-        // Risk scores are screening tools, not estimates of measured renal clearance.
         function assessArcRisk() {
             const age = Number(elAge.value), scr = Number(elScr.value);
             const basicValid = elAge.value.trim() !== '' && elScr.value.trim() !== '' &&
@@ -1510,16 +1791,15 @@
                 const btn = document.getElementById(`btn-${ab.id}`);
                 if (!btn) return;
                 if (ab.id === id) {
-                    btn.className = "text-left p-2.5 border-2 border-teal-600 rounded-lg text-xs font-bold bg-teal-50 shadow-sm block truncate text-teal-950 ring-1 ring-teal-600/20";
+                    btn.className = "text-left p-3 border-2 border-teal-600 rounded-xl text-base font-extrabold bg-teal-100/90 shadow-sm block truncate text-teal-950 ring-2 ring-teal-600/25";
                 } else {
-                    btn.className = "text-left p-2.5 border border-slate-200 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-teal-50 hover:border-teal-300 transition-all cursor-pointer block truncate shadow-2xs";
+                    btn.className = "text-left p-3 border border-slate-300 rounded-xl text-base font-bold bg-white hover:bg-teal-50 hover:border-teal-400 transition-all cursor-pointer block truncate shadow-2xs";
                 }
             });
             renderDosingCards();
         }
 
         // --- 3. RENDERING SUITE & DYNAMIC DOSING CARD CREATOR ---
-
         function renderFosfomycinSummary() {
             const rows = [
                 ['MIC 32 mcg/mL<br><span class="text-xs">(8 g/day)</span>', 'CrCl ≥80: 4 g q12h<br>CrCl 50–79: 3 g q12h<br>CrCl 30–49: 2 g q12h<br>CrCl 15–29: 3 g q24h<br>CrCl ≤14: 2 g q24h', '2 g q48h'],
@@ -1540,7 +1820,6 @@
             <article class="fos-card"><h4>FDA / CONTEPO</h4><p class="fos-metric">eCrCl • Cockcroft–Gault • mL/min</p><p>ข้อบ่งใช้: อายุ ≥18 ปี, cUTI รวม acute pyelonephritis จากเชื้อ E. coli / K. pneumoniae ที่ไวต่อยา. ให้ IV infusion 1 ชั่วโมงทุกขนาดยา; ระยะรักษาไม่เกิน 14 วันตามอาการ.</p>
             ${table(['eCrCl (mL/min)','Loading / first dose','Maintenance'],[['>50','6 g (first dose)','6 g q8h'],['41–50','6 g','4 g q8h'],['31–40','6 g','3 g q8h'],['21–30','6 g','5 g q24h'],['11–20','6 g','3 g q24h'],['≤10','ไม่ระบุในตารางฉลาก','ไม่มี regimen จากตารางนี้']])}
             <p><strong>HD:</strong> ให้ยาหลังจบ HD ในวันที่ฟอกเลือด (HD กำจัดยา 60–80%); ฉลากไม่ได้กำหนด fixed HD regimen แยกไว้ จึงไม่อนุมานเป็น 2 g แบบ EMA.</p>
-            
             <footer>Reference: ${link('https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212271s000lbl.pdf','FDA CONTEPO prescribing information (10/2025), §§2.1–2.2, Table 1')}.</footer></article>
             <article class="fos-card"><h4>EMA / European product information</h4><p class="fos-metric">CrCl • mL/min • อ้างอิง Cockcroft–Gault</p><p>CrCl ≥80: 12–24 g/day แบ่ง 2–3 ครั้งตามตำแหน่ง/ความรุนแรงของการติดเชื้อ; ≤8 g/dose. CrCl 40–80: โดยทั่วไปไม่ต้องปรับ แต่ระวังการใช้ขนาดสูง.</p><p><strong>Loading ในการปรับยาตามไต:</strong> เพิ่มขนาดยาครั้งแรก 100% (2 เท่าของขนาดต่อครั้งที่ปรับแล้ว), ไม่เกิน 8 g.</p>
             ${table(['CrCl จุดอ้างอิง','CrCl patient / normal','Maintenance (% daily dose ปกติ)'],[['40 mL/min','0.333','70% แบ่ง 2–3 ครั้ง'],['30 mL/min','0.250','60% แบ่ง 2–3 ครั้ง'],['20 mL/min','0.167','40% แบ่ง 2–3 ครั้ง'],['10 mL/min','0.083','20% แบ่ง 1–2 ครั้ง']])}
@@ -1561,7 +1840,6 @@
             const currentMetrics = runRenalCalculations();
             const ab = antibioticDatabase.find(item => item.id === selectedAntibioticId);
             if (ab.id === 'fosfomycin' && currentMetrics.valid) {
-                // Preserve all other drugs' existing categorization; fosfomycin uses unrounded estimates.
                 currentMetrics.crcl = currentMetrics.rawCrcl;
                 currentMetrics.bsaEgfr = currentMetrics.rawBsaEgfr;
             }
@@ -1714,7 +1992,6 @@
             elDosingDisplayDeck.innerHTML = html;
         }
 
-        // Interactive dose categorization from either unindexed renal estimate.
         document.querySelectorAll('input[name="renalEquation"]').forEach(control => {
             control.addEventListener('change', () => {
                 selectedRenalEquation = control.value;
@@ -1724,7 +2001,6 @@
             });
         });
 
-        // --- 4. ENGINE EVENTS INITIALIZATION BINDING ---
         const activeTrackers = [elSex, elAge, elWeight, elHeight, elScr, elHdCheckbox];
         activeTrackers.forEach(inputEl => {
             inputEl.addEventListener('input', () => {
@@ -1833,7 +2109,6 @@
             pathogenInput.addEventListener("keydown", (e) => { if (e.key === "Enter") runSpectrumSearch(); });
         }
 
-        // Spectrum Search Modal Controls
         const spectrumModal = document.getElementById("spectrumModal");
         const openSpectrumModalBtn = document.getElementById("openSpectrumModalBtn");
         const closeSpectrumModalBtn = document.getElementById("closeSpectrumModalBtn");
@@ -1854,76 +2129,13 @@
             closeRef.onclick = () => refModal.classList.add("hidden");
         }
 
-        // Compact search for the curated formulary list.
         elAntibioticSearch?.addEventListener('input', initGridButtons);
-
-        /* Removed Netlify admin workspace. Medicine updates are reviewed and incorporated directly into this HTML file before deployment.
-        // Admin update queue: local drafts preserve the review request and selected document metadata.
-        const ADMIN_DRAFTS_KEY = 'renalDoseAdminDraftsV1';
-        const adminModal = document.getElementById('adminModal');
-        const openAdminModalBtn = document.getElementById('openAdminModalBtn');
-        const closeAdminModalBtn = document.getElementById('closeAdminModalBtn');
-        const adminFiles = document.getElementById('adminFiles');
-        const adminFileStatus = document.getElementById('adminFileStatus');
-        const adminDraftList = document.getElementById('adminDraftList');
-        const adminGate = document.getElementById('adminGate');
-        const adminGateMessage = document.getElementById('adminGateMessage');
-        const adminProtectedContent = document.getElementById('adminProtectedContent');
-        const adminLoginBtn = document.getElementById('adminLoginBtn');
-        const loadAdminDrafts = () => { try { return JSON.parse(localStorage.getItem(ADMIN_DRAFTS_KEY) || '[]'); } catch (_) { return []; } };
-        const saveAdminDrafts = (drafts) => localStorage.setItem(ADMIN_DRAFTS_KEY, JSON.stringify(drafts));
-        const renderAdminDrafts = () => {
-            const drafts = loadAdminDrafts();
-            adminDraftList.innerHTML = drafts.length ? drafts.map(d => `<div class="admin-update-row"><p class="font-bold text-slate-900">${d.title || 'ไม่ได้ระบุชื่อเอกสาร/ขอบเขต'}</p>${d.notes ? `<p class="text-sm text-slate-700">${d.notes}</p>` : ''}<p class="text-xs text-slate-500 mt-1">${d.files.join(', ')} · ${new Date(d.createdAt).toLocaleString('th-TH')}</p></div>`).join('') : '<p class="text-sm text-slate-500">ยังไม่มีฉบับร่าง</p>';
-        };
-        const updateAdminAccess = () => {
-            const identity = window.netlifyIdentity;
-            const user = identity?.currentUser?.();
-            const authorized = Boolean(user);
-            adminGate.classList.toggle('hidden', authorized);
-            adminProtectedContent.classList.toggle('hidden', !authorized);
-            if (authorized) {
-                adminGateMessage.textContent = `เข้าสู่ระบบแล้ว: ${user.email || 'Admin'}`;
-                renderAdminDrafts();
-            } else if (!identity) {
-                adminGateMessage.textContent = 'ยังไม่พบ Netlify Identity: ฟังก์ชันนี้จะใช้งานได้หลัง deploy และเปิด Identity บน Netlify';
-            } else {
-                adminGateMessage.textContent = 'เข้าสู่ระบบด้วยอีเมล admin และรหัสผ่าน Netlify Identity เพื่อดำเนินการต่อ';
-            }
-        };
-        openAdminModalBtn?.addEventListener('click', () => { updateAdminAccess(); adminModal.classList.remove('hidden'); adminModal.classList.add('flex'); });
-        closeAdminModalBtn?.addEventListener('click', () => { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); });
-        adminLoginBtn?.addEventListener('click', () => {
-            if (window.netlifyIdentity) window.netlifyIdentity.open('login');
-        });
-        window.addEventListener('load', () => {
-            if (!window.netlifyIdentity) return updateAdminAccess();
-            window.netlifyIdentity.on('login', () => { window.netlifyIdentity.close(); updateAdminAccess(); });
-            window.netlifyIdentity.on('logout', updateAdminAccess);
-            window.netlifyIdentity.init();
-            updateAdminAccess();
-        });
-        adminFiles?.addEventListener('change', () => { const files = [...adminFiles.files].map(file => file.name); adminFileStatus.textContent = files.length ? `เลือกเอกสาร ${files.length} ไฟล์: ${files.join(', ')}` : 'ยังไม่ได้เลือกเอกสาร'; });
-        document.getElementById('adminUpdateForm')?.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const draft = {title: document.getElementById('adminDocumentTitle').value.trim(), notes: document.getElementById('adminNotes').value.trim(), files: [...adminFiles.files].map(file => file.name), createdAt: new Date().toISOString()};
-            const drafts = loadAdminDrafts(); drafts.unshift(draft); saveAdminDrafts(drafts); renderAdminDrafts(); event.currentTarget.reset(); adminFileStatus.textContent = 'บันทึกฉบับร่างแล้ว; ชื่อเอกสารถูกเก็บไว้เพื่อการทบทวน';
-        });
-        document.getElementById('exportAdminDraftsBtn')?.addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(loadAdminDrafts(), null, 2)], {type: 'application/json'});
-            const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'antibiotic-dose-update-drafts.json'; link.click(); URL.revokeObjectURL(url);
-        });
-
-        */
 
         // Bootstrap Runtime execution
         initGridButtons();
         runRenalCalculations();
         assessArcRisk();
         selectAntibiotic('meropenem');
-
-        // The deployed HTML is the clinical source of truth. This prevents an older Admin JSON
-        // publication from replacing the reviewed database bundled with this deployment.
     </script>
 </body>
 </html>
